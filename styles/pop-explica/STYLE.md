@@ -74,6 +74,14 @@ Cor de destaque é semântica: "chá" verde, "refrigerante" vermelho, "esmalte" 
 Cor do tema + 20 raios alternados girando a ~5°/s a partir de (540, 1060), brilho radial no centro,
 vinheta escurecendo até a cor de canto, 16 bolhas de bokeh subindo devagar. Tudo em `background()`.
 
+**Regra: fundo sempre animado, mas discreto** (em todas as cenas, hook e CTA inclusive). Se uma cena trocar
+os raios por outro fundo, ele precisa ter movimento contínuo próprio (linhas em sentidos variados, halftone
+girando, partículas, formas flutuando), com contraste e velocidade baixos para não disputar com produto e legenda.
+Nunca fundo liso parado: o teste do ponto roxo (papel liso + tiras de texto) levou violação de "conteúdo
+estático" no TikTok e o recurso foi negado; o vídeo com raios girando passou com 55 mil views (2026-11-15).
+Exceção só quando o efeito exige fundo parado (ex.: pós-imagem de ilusão de ótica), com bordas animadas e
+vídeo real do produto compensando.
+
 ## 6. Legenda
 
 - Rubik Black (peso 900), caixa alta, 104 px, contorno 11 px #1b1015, sombra curta para baixo.
