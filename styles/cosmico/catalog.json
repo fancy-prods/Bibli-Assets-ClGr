@@ -1,0 +1,80 @@
+[
+  {
+    "id": "cosmico.motor",
+    "name": "Motor do estilo cósmico (câmera, céu, brilho, legenda, passagens, render, mix)",
+    "style": "cosmico",
+    "type": "module",
+    "dimension": "2d",
+    "tags": ["motor", "render", "camera", "galaxia"],
+    "params": {"cam": "(cx, cy, escala)", "paleta": "roxo|azul|verde", "escuro": "0..1", "legenda": "0..1"},
+    "path": "styles/cosmico/engine/cosmico.py",
+    "used_in": ["cosmos1"],
+    "status": "active",
+    "notes": "Cada vídeo define plano(t) e desenhar(ctx, gl, t, st, rec). Exemplo: styles/cosmico/examples/o_tempo.py"
+  },
+  {
+    "id": "cosmico.legenda",
+    "name": "Legenda de uma palavra por vez (creme, brilho, aberração)",
+    "style": "cosmico",
+    "type": "ui",
+    "dimension": "2d",
+    "tags": ["legenda", "palavra", "texto"],
+    "params": {"y": "px (padrão 660)", "larg_max": "px (padrão 900)", "tam": "px (padrão 190)"},
+    "path": "styles/cosmico/engine/cosmico.py",
+    "used_in": ["cosmos1"],
+    "status": "active",
+    "notes": "Classe Legenda. Funcionais a 72%; sempre há uma palavra na tela desde o quadro 0."
+  },
+  {
+    "id": "cosmico.ser_cosmico",
+    "name": "Ser cósmico: vidro com galáxia + rosto de luz (forma livre)",
+    "style": "cosmico",
+    "type": "component",
+    "dimension": "2d",
+    "tags": ["personagem", "galaxia", "rosto", "gigante"],
+    "params": {"caminho": "função que traça a forma", "olhar": "(-1..1, -1..1)", "piscar": "0..1", "sorriso": "-1..1", "boca_aberta": "0..1"},
+    "path": "styles/cosmico/engine/cosmico.py",
+    "used_in": ["cosmos1"],
+    "status": "active",
+    "notes": "vidro_galaxia + contorno_brilho + rosto_cosmico. Forma de ovo é da referência: não usar."
+  },
+  {
+    "id": "cosmico.protagonista",
+    "name": "Protagonista chibi com volume e emblema brilhante no peito",
+    "style": "cosmico",
+    "type": "character",
+    "dimension": "2d",
+    "tags": ["personagem", "menino", "chibi"],
+    "params": {"olhar": "(dx, dy)", "susto": "0..1", "curioso": "0..1", "luz": "0..1", "bracos": "-1..1", "emblema": "relogio|orbe", "cores": "pele, cabelo, roupa, calca"},
+    "path": "styles/cosmico/engine/cosmico.py",
+    "used_in": ["cosmos1"],
+    "status": "active",
+    "notes": "Pés em (x, y); ~640 px de altura com esc=1."
+  },
+  {
+    "id": "cosmico.ceu",
+    "name": "Céu de galáxia procedural (paletas roxo, azul, verde)",
+    "style": "cosmico",
+    "type": "scene",
+    "dimension": "2d",
+    "tags": ["fundo", "galaxia", "estrelas", "nebulosa"],
+    "params": {"paleta": "roxo|azul|verde", "seed": "int"},
+    "path": "styles/cosmico/engine/cosmico.py",
+    "used_in": ["cosmos1"],
+    "status": "active",
+    "notes": "ceu() + textura_galaxia(); gerados em numpy a cada render (~5 s)."
+  },
+  {
+    "id": "cosmico.zoom_blur",
+    "name": "Passagem por borrão de zoom com flash leve",
+    "style": "cosmico",
+    "type": "filter",
+    "dimension": "2d",
+    "tags": ["transicao", "zoom", "corte"],
+    "params": {"janela": "s (padrão 0,14)", "forca_max": "padrão 0,16"},
+    "path": "styles/cosmico/engine/cosmico.py",
+    "used_in": ["cosmos1"],
+    "status": "active",
+    "notes": "Automático nos tempos de `cortes` do Render."
+  }
+]
