@@ -1,0 +1,80 @@
+[
+  {
+    "id": "causo.motor",
+    "name": "Motor do estilo causo (camadas com profundidade de campo, papel, legenda, render)",
+    "style": "causo",
+    "type": "module",
+    "dimension": "2d",
+    "tags": ["motor", "render", "profundidade", "papel"],
+    "params": {"cam": "(cx, cy, escala)", "cap_y": "px", "tremor": "px", "glitch": "px", "vhs": "0..1"},
+    "path": "styles/causo/engine/causo.py",
+    "used_in": ["causo1"],
+    "status": "active",
+    "notes": "Cada vídeo define plano(t) e camadas(t, st). Exemplo: styles/causo/examples/conta_de_luz.py"
+  },
+  {
+    "id": "causo.pessoa",
+    "name": "Personagem do causo (de frente, expressões e braços)",
+    "style": "causo",
+    "type": "character",
+    "dimension": "2d",
+    "tags": ["personagem", "susto", "expressao"],
+    "params": {"expr": "neutro|susto|relaxado|preocupado|desconfiado", "bracos": "baixo|segura|mao_cabeca|aponta", "penteado": "curto|coque|franja", "olhar": "(dx, dy)", "fala": "0..1", "cores": "pele, cabelo, camisa, calca, calcado"},
+    "path": "styles/causo/engine/causo.py",
+    "used_in": ["causo1"],
+    "status": "active",
+    "notes": "Pés em (x, y); ~980 px com esc=1."
+  },
+  {
+    "id": "causo.maos_pov",
+    "name": "Mãos em primeira pessoa segurando um objeto",
+    "style": "causo",
+    "type": "component",
+    "dimension": "2d",
+    "tags": ["pov", "maos", "primeira pessoa"],
+    "params": {"larg": "px", "alt": "px", "ang": "rad"},
+    "path": "styles/causo/engine/causo.py",
+    "used_in": ["causo1"],
+    "status": "active",
+    "notes": "Devolve (por_baixo, por_cima): desenhe o objeto entre as duas chamadas."
+  },
+  {
+    "id": "causo.objetos_casa",
+    "name": "Objetos da casa: conta, tomada com plugue, caixa e relógio de luz",
+    "style": "causo",
+    "type": "component",
+    "dimension": "2d",
+    "tags": ["conta", "fatura", "tomada", "medidor", "relogio de luz"],
+    "params": {"conta.titulo": "texto", "conta.barra_alta": "bool", "tomada.plugue": "0..1", "medidor.giro": "voltas/s", "medidor.leitura": "int"},
+    "path": "styles/causo/engine/causo.py",
+    "used_in": ["causo1"],
+    "status": "active",
+    "notes": "A conta não mostra valor em R$ (campo vazio)."
+  },
+  {
+    "id": "causo.cenarios",
+    "name": "Cenários: sala, fachada de casa, céu com jardim, parede de reboco, folhagem de frente",
+    "style": "causo",
+    "type": "scene",
+    "dimension": "2d",
+    "tags": ["sala", "fachada", "jardim", "fundo"],
+    "params": {"interior.porta_x": "px", "interior.janela": "bool", "interior.planta": "bool", "fachada.porta_x": "px", "fachada.janela_x": "px"},
+    "path": "styles/causo/engine/causo.py",
+    "used_in": ["causo1"],
+    "status": "active",
+    "notes": "Fundos foram pensados para ficar borrados (blur 12–26)."
+  },
+  {
+    "id": "causo.efeitos",
+    "name": "Efeitos: VHS 'volta um pouco', aberração de cor, textura de papel",
+    "style": "causo",
+    "type": "filter",
+    "dimension": "2d",
+    "tags": ["vhs", "rebobinar", "glitch", "papel", "grao"],
+    "params": {"vhs": "0..1", "glitch": "px"},
+    "path": "styles/causo/engine/causo.py",
+    "used_in": ["causo1"],
+    "status": "active",
+    "notes": ""
+  }
+]
