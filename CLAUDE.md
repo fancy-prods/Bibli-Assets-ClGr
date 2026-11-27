@@ -7,6 +7,10 @@ Este repositório é a biblioteca de assets reutilizáveis para vídeos animados
 - Cada estilo tem pasta própria em `/styles/<estilo>/`, com `STYLE.md` e `catalog.json` próprios.
 - Em cada vídeo, consulte **apenas** o catálogo do estilo do vídeo atual, mais `/shared/catalog.json`.
 - Estilos atuais: `palco` (v1 ativo), `pop-explica` (vídeos de produto para TikTok Shop; motor próprio e fluxo em `styles/pop-explica/AGENTS.md`) `desenho-na-tela` (placeholder, guia ainda não escrito) e `cosmico` (v0: diálogo com um ser cósmico gigante, céu de galáxia, uma palavra por vez; motor `styles/cosmico/engine/cosmico.py`) e `causo` (v0: historinha contada para anúncio de serviço local, vetor chapado com papel e profundidade de campo; motor `styles/causo/engine/causo.py`).
+- **Categorias** (desde 2026-11-26): estilos podem ser agrupados em `/styles/<categoria>/<estilo>/`, com as mesmas regras de estilo
+  (cada um com `STYLE.md` e `catalog.json`; ids continuam `<estilo>.<nome>`). Os estilos acima continuam direto em `/styles/`.
+  - `3d`: `lowpoly` (v0: 3D low poly com textura em pixel art, grão, tremido e dither; figurante humano, cenários e objetos gerados
+    por código no Blender; motor em `styles/3d/lowpoly/engine/`, guia em `styles/3d/lowpoly/STYLE.md`).
 
 ## 2. Assets não migram entre estilos; são redesenhados
 

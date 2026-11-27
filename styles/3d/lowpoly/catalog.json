@@ -1,0 +1,107 @@
+{
+  "style": "lowpoly",
+  "category": "3d",
+  "style_version": 0,
+  "assets": [
+    {
+      "id": "lowpoly.base",
+      "name": "Base do motor: texturas em pixel, materiais com grão, geometria, luz, câmera, render Cycles e tremido",
+      "style": "lowpoly",
+      "type": "module",
+      "dimension": "3d",
+      "tags": ["blender", "pixel-art", "textura", "grao", "flat-shading", "tremido", "render"],
+      "params": {
+        "GRANULA": "true|false (grão nas cores chapadas; pele nunca)",
+        "configura_render": "w=270, h=480, amostras=16",
+        "tremido.grade": "(135, 240) = metade da resolução",
+        "CEUS": "entardecer | dia | noite"
+      },
+      "path": "styles/3d/lowpoly/engine/lp_base.py",
+      "used_in": ["lowpoly1"],
+      "status": "active",
+      "notes": "Roda no Blender 4.3.2 portátil (ferramentas/blender). Eevee não compila na GPU do PC: Cycles na CPU, ~12 s/quadro."
+    },
+    {
+      "id": "lowpoly.acabamento",
+      "name": "Acabamento: crushed leve + dither ordenado + ampliação 4x sem suavizar",
+      "style": "lowpoly",
+      "type": "filter",
+      "dimension": "2d",
+      "tags": ["dither", "crushed", "pixel", "pos"],
+      "params": {"acabamento": "B | meio (padrão) | C", "escala": "4 (270x480 -> 1080x1920)"},
+      "path": "styles/3d/lowpoly/engine/acabamento.py",
+      "used_in": ["lowpoly1"],
+      "status": "active",
+      "notes": "'meio' escolhido pelo Arthur em 2026-11-26 (entre B e C). Python comum (numpy + PIL), sem Blender."
+    },
+    {
+      "id": "lowpoly.figurante",
+      "name": "Figurante humano articulado (proporção real) com rosto em pixel e 3 expressões",
+      "style": "lowpoly",
+      "type": "character",
+      "dimension": "3d",
+      "tags": ["personagem", "npc", "figurante", "humano", "poses", "expressao"],
+      "params": {
+        "pele": "claro | medio | moreno | escuro | retinto | hex",
+        "cabelo": "curto | longo | rabo | careca",
+        "cor_cabelo": "hex", "barba": "true|false",
+        "camisa": "hex", "estampa": "listras | lisa | xadrez", "gola": "v | redonda",
+        "calca": "hex", "sapato": "hex",
+        "altura": "0.92..1.08", "corpo": "0.9..1.2",
+        "POSES": "parado, oi, apresenta, pensa, uau, bracos_cruzados, aponta, segura, triste",
+        "rosto": "normal | feliz | surpreso"
+      },
+      "path": "styles/3d/lowpoly/engine/lp_personagem.py",
+      "used_in": ["lowpoly1"],
+      "status": "active",
+      "notes": "~1,77 m, cabeça 25 cm (Arthur: 'mais humano, cabeça menor, mais alto'). Troca de pose com overshoot: pose_em(linha, t). Protagonista da Unfold ainda não definido."
+    },
+    {
+      "id": "lowpoly.objetos",
+      "name": "37 objetos paramétricos (natureza, exterior, móveis, cozinha, banheiro, embalagens sem marca, eletrônicos)",
+      "style": "lowpoly",
+      "type": "component",
+      "dimension": "3d",
+      "tags": ["props", "moveis", "arvore", "carro", "predio", "cozinha", "banheiro", "embalagem", "frasco", "celular"],
+      "params": {
+        "todos": "loc, rot (graus em z), escala",
+        "frasco.tipo": "garrafa | frasco | pote | tubo | spray | lata",
+        "OBJETOS": "pinheiro, arvore, arbusto, pedra, nuvem, vaso_planta, cerca, banco_praca, poste, carro, predio, casa, mesa, cadeira, sofa, cama, criado_mudo, estante, tapete, quadro, janela, porta, bancada, geladeira, fogao, pia_banheiro, vaso_sanitario, chuveiro, toalha, frasco (6 tipos), caneca, celular, notebook, caixa_papelao"
+      },
+      "path": "styles/3d/lowpoly/engine/lp_objetos.py",
+      "used_in": [],
+      "status": "active",
+      "notes": "Medidas em metros, frente para -Y. Embalagens com rótulo liso (sem logo). Grão de cores brancas ainda um pouco forte."
+    },
+    {
+      "id": "lowpoly.cenarios",
+      "name": "7 cenários prontos com câmeras e marcas (quintal, sala, quarto, cozinha, banheiro, rua, estúdio)",
+      "style": "lowpoly",
+      "type": "scene",
+      "dimension": "3d",
+      "tags": ["cenario", "interior", "exterior", "estudio", "produto"],
+      "params": {
+        "cameras": "geral | medio | close_produto",
+        "marcas": "personagem, produto (+ sentado, deitado, bancada, pia conforme o cenário)",
+        "quarto.noite": "true|false", "quintal.ceu": "entardecer | dia | noite", "estudio.cor": "hex"
+      },
+      "path": "styles/3d/lowpoly/engine/lp_cenarios.py",
+      "used_in": [],
+      "status": "active",
+      "notes": "Cômodos são palco: parede do fundo + laterais, sem teto. Câmeras pensadas para 9:16. Na rua os prédios ainda dominam o quadro geral."
+    },
+    {
+      "id": "lowpoly.galeria",
+      "name": "Galeria de conferência (elenco, cenários, vitrine de objetos) com acabamento",
+      "style": "lowpoly",
+      "type": "tool",
+      "dimension": "3d",
+      "tags": ["conferencia", "folha-de-contato"],
+      "params": {"--so": "elenco | cenarios | objetos", "--cameras": "geral,medio,close_produto"},
+      "path": "styles/3d/lowpoly/engine/galeria.py",
+      "used_in": [],
+      "status": "active",
+      "notes": "Saída em binarios/lowpoly/galeria/ (fora do Git). Chama galeria_blender.py no Blender."
+    }
+  ]
+}
