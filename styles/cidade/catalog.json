@@ -1,0 +1,172 @@
+[
+  {
+    "id": "cidade.motor",
+    "name": "Motor do estilo cidade (traço com contorno, acabamento, legenda; render pelo motor causo)",
+    "style": "cidade",
+    "type": "module",
+    "dimension": "2d",
+    "tags": [
+      "motor",
+      "render",
+      "contorno",
+      "acabamento"
+    ],
+    "params": {
+      "cam": "(cx, cy, escala)",
+      "cap_y": "px",
+      "tremor": "px",
+      "glitch": "px",
+      "branco": "0..1",
+      "preto": "0|1"
+    },
+    "path": "styles/cidade/engine/cidade.py",
+    "used_in": [
+      "nestacidade1"
+    ],
+    "status": "active",
+    "notes": "Cada vídeo define plano(t) e camadas(t, st); quadro() do vídeo: camadas → papel → transição → rgb_split → acabamento → legenda. Referência: ferramentas/video/nestacidade1/video.py (fora da biblioteca)."
+  },
+  {
+    "id": "cidade.personagem",
+    "name": "Personagem de cabeça grande (criança ou adulto), expressões e braços",
+    "style": "cidade",
+    "type": "character",
+    "dimension": "2d",
+    "tags": [
+      "personagem",
+      "crianca",
+      "adulto",
+      "expressao"
+    ],
+    "params": {
+      "expr": "neutro|feliz|susto|preocupado|fala",
+      "bracos": "baixo|alto|segura",
+      "olhar": "(dx, dy)",
+      "cores": "pele, pele2, cabelo, cabelo_tipo (tufo|coque|trancas|careca), camisa, calca, sapato, iris, adulto, oculos, bigode, sardas"
+    },
+    "path": "styles/cidade/engine/cidade.py",
+    "used_in": [
+      "nestacidade1"
+    ],
+    "status": "active",
+    "notes": "Pés em (x, y); devolve a mão direita."
+  },
+  {
+    "id": "cidade.elenco",
+    "name": "Elenco pronto (menino narrador, irmã, Tavinho, Jorginho, vizinha, velho, moça, professora, padeiro, vó, senhora, primos)",
+    "style": "cidade",
+    "type": "preset",
+    "dimension": "2d",
+    "tags": [
+      "elenco",
+      "cores",
+      "personagem"
+    ],
+    "params": {
+      "nomes": "MENINO, IRMA, TAVINHO, JORGINHO, CRIANCA, PRIMOS[4], VIZINHA, VELHO, MOCA, PROF, PADEIRO, VO, SENHORA"
+    },
+    "path": "styles/cidade/engine/cidade_objetos.py",
+    "used_in": [
+      "nestacidade1"
+    ],
+    "status": "active",
+    "notes": "Dicionários de cores para personagem(..., cores=X). O menino narrador (camisa vermelha, sardas, tufo) é o protagonista fixo do canal."
+  },
+  {
+    "id": "cidade.balao",
+    "name": "Balão de festa com barbante, brilho e variante murcha",
+    "style": "cidade",
+    "type": "component",
+    "dimension": "2d",
+    "tags": [
+      "balao",
+      "barbante",
+      "murcho"
+    ],
+    "params": {
+      "r": "px",
+      "cor": "hex",
+      "corda": "(x, y) da mão",
+      "brilho": "0..1",
+      "mur (balao_murcho)": "0..1"
+    },
+    "path": "styles/cidade/engine/cidade.py",
+    "used_in": [
+      "nestacidade1"
+    ],
+    "status": "active",
+    "notes": "Também: gente/menino_balao/adulto_balao (pessoa já com balão; RB(ch) = raio pelo quanto está cheio) e balao_borrado em cidade_objetos.py."
+  },
+  {
+    "id": "cidade.rua",
+    "name": "Rua da cidade: céu, nuvens, casario colorido, calçada, asfalto, poste",
+    "style": "cidade",
+    "type": "scene",
+    "dimension": "2d",
+    "tags": [
+      "cenario",
+      "rua",
+      "casas",
+      "ceu"
+    ],
+    "params": {
+      "casario": "base, esc, seed",
+      "nuvens": "y0, vel",
+      "asfalto": "y, vel"
+    },
+    "path": "styles/cidade/engine/cidade.py",
+    "used_in": [
+      "nestacidade1"
+    ],
+    "status": "active",
+    "notes": "ceu/nuvens/casario/calcada no motor; asfalto, poste, rua_futebol, rua_onibus em cidade_objetos.py."
+  },
+  {
+    "id": "cidade.interiores",
+    "name": "Interiores: sala (vó), quarto, sala de aula, padaria, dentro do ônibus, escada",
+    "style": "cidade",
+    "type": "scene",
+    "dimension": "2d",
+    "tags": [
+      "cenario",
+      "casa",
+      "escola",
+      "padaria",
+      "onibus",
+      "quarto"
+    ],
+    "params": {
+      "sala": "chao, teto, papel, listra"
+    },
+    "path": "styles/cidade/engine/cidade_objetos.py",
+    "used_in": [
+      "nestacidade1"
+    ],
+    "status": "active",
+    "notes": "sala, janela, quadrinho, sofa, lustre, quarto, sala_aula, lousa, carteira, padaria_fundo, balcao, onibus_dentro, banco, escada."
+  },
+  {
+    "id": "cidade.objetos",
+    "name": "Objetos e efeitos (ônibus, bola, chinelo, tênis, mochila, vara de pescar, pão, caderno, coração, explosão, pássaro, mar de nuvens, raios de luz, balões de fala)",
+    "style": "cidade",
+    "type": "component",
+    "dimension": "2d",
+    "tags": [
+      "objetos",
+      "efeitos",
+      "coracao",
+      "onibus",
+      "passaro",
+      "nuvens"
+    ],
+    "params": {
+      "varia": "ver assinatura de cada função"
+    },
+    "path": "styles/cidade/engine/cidade_objetos.py",
+    "used_in": [
+      "nestacidade1"
+    ],
+    "status": "active",
+    "notes": "balao_fala (coração + estrelas) e LegendaCidade ficam no motor; balao_pergunta, letreiro, coracoes, explosao aqui."
+  }
+]
